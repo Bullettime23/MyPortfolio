@@ -14,6 +14,25 @@ import { RouterLink } from '@angular/router';
         <div class="projects__row">
           <div class="projects__row-img-cont">
             <img
+              src="./assets/png/Circus_maniac/Preview_large.png"
+              alt="Circus Maniac"
+              class="projects__row-img"
+              loading="lazy"
+            />
+          </div>
+          <div class="projects__row-content">
+            <h3 class="projects__row-content-title">Circus Maniac</h3>
+            <p class="projects__row-content-desc">
+              A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity Game Jam**.
+            </p>
+            <a routerLink="project/Circus_maniac" class="btn btn--med btn--theme dynamicBgClr"
+              >Project details</a
+            >
+          </div>
+        </div>
+        <div class="projects__row">
+          <div class="projects__row-img-cont">
+            <img
               src="./assets/png/Simple_arcade/img1.png"
               alt="Simple Arcade"
               class="projects__row-img"

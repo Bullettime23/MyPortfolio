@@ -1,6 +1,23 @@
 import { Project } from '../services/project.service';
 
 export const projects: Record<string, Project> = {
+  'Circus_maniac': {
+    title: 'Circus maniac',
+    description:
+    "You woke up alone, locked inside the circus full of deadly traps! Can you open the exit gates and escape before the attempts run out?",
+    images: [
+      'assets/png/Circus_maniac/Preview_large.png',
+      'assets/png/Circus_maniac/Screenshot_gates.png',
+      'assets/png/Circus_maniac/Screenshot_room.png',
+      'assets/png/Circus_maniac/Screenshot_props_01.png',
+      'assets/png/Circus_maniac/Screenshot_trap.png',
+    ],    
+    videos: [],
+    overview: 
+      'You woke up alone, locked inside the circus full of deadly traps! Can you open the exit gates and escape before the attempts run out? A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity Game Jam.**',
+    toolsUsed: ["Unity 3D"],
+    githubLink: 'https://arediuspsx.itch.io/circus-maniac',
+  },
   'Simple_arcade': {
     title: 'Simple arcade',
     description:
