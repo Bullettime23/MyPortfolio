@@ -2,30 +2,115 @@
 @use "variables";
 
 .heading-primary {
-  font-size: 6rem;
   text-transform: uppercase;
-  letter-spacing: 3px;
-  text-align: center;
+  color: variables.$themeFontColorPrimary;
+  font-weight: bold;
+
   @include mixins.respond(phone) {
-    font-size: 4.5rem;
+    font-size: 1.5rem;
+  }
+
+  @include mixins.respond(tab) {
+    font-size: 2rem;
+  }
+
+  @include mixins.respond(laptop) {
+    font-size: 3rem;
+  }
+
+  @include mixins.respond(desktop) {
+    font-size: 4rem;
+  }
+
+  &_dark {
+    color: variables.$themeBackgroundColor;
+  }
+}
+
+.heading-secondary {
+  text-transform: uppercase;
+  color: variables.$themeFontColorPrimary;
+  font-weight: 550;
+
+  @include mixins.respond(phone) {
+    font-size: 1.25rem;
+  }
+
+  @include mixins.respond(tab) {
+    font-size: 1.5rem;
+  }
+
+  @include mixins.respond(laptop) {
+    font-size: 2.25rem;
+  }
+
+  @include mixins.respond(desktop) {
+    font-size: 3rem;
+  }
+
+  &_dark {
+    color: variables.$themeBackgroundColor;
+  }
+}
+
+.heading-tertiary {
+  color: variables.$themeFontColorPrimary;
+  font-weight: bold;
+
+  @include mixins.respond(phone) {
+    font-size: 1.2rem;
+  }
+
+  @include mixins.respond(tab) {
+    font-size: 1.25rem;
+  }
+
+  @include mixins.respond(laptop) {
+    font-size: 2rem;
+  }
+
+  @include mixins.respond(desktop) {
+    font-size: 2.5rem;
+  }
+
+  &_dark {
+    color: variables.$themeBackgroundColor;
+  }
+}
+
+.mb-bg {
+  margin-bottom: 5em;
+
+  @include mixins.respond(tab) {
+    margin-bottom: 3rem;
+  }
+}
+
+.mt-bg {
+  margin-top: 5em;
+
+  @include mixins.respond(tab) {
+    margin-top: 3rem;
+  }
+}
+
+.mb-med {
+  margin-bottom: 3rem;
+
+  @include mixins.respond(tab) {
+    margin-bottom: 2rem;
+  }
+}
+
+.mt-med {
+  margin-top: 3rem;
+
+  @include mixins.respond(tab) {
+    margin-top: 2rem;
   }
 }
 
 .heading-sec {
-  &__mb-bg {
-    margin-bottom: 11rem;
-    @include mixins.respond(tab-port) {
-      margin-bottom: 8rem;
-    }
-  }
-
-  &__mb-med {
-    margin-bottom: 9rem;
-    @include mixins.respond(tab-port) {
-      margin-bottom: 8rem;
-    }
-  }
-
   &__main {
     display: block;
     font-size: 4rem;
@@ -35,13 +120,16 @@
     text-align: center;
     margin-bottom: 3.5rem;
     position: relative;
+
     &--lt {
       color: #fff;
+
       &::after {
         content: '';
         background: #fff !important;
       }
     }
+
     &::after {
       content: '';
       position: absolute;
@@ -79,6 +167,28 @@
   }
 }
 
+.padding-sides-primary {
+  @include mixins.respond(phone) {
+    padding: 1.125rem 1.5rem;
+  }
+
+  @include mixins.respond(tab) {
+    padding: 1.125rem 1.5rem;
+  }
+
+  @include mixins.respond(laptop) {
+    padding: 2rem 2.875rem;
+  }
+
+  @include mixins.respond(desktop) {
+    padding: 2rem 2.875rem;
+  }
+}
+
+.img-border-radius {
+  border-radius: 10px;
+}
+
 .heading-sm {
   font-size: 2.2rem;
   text-transform: uppercase;
@@ -87,8 +197,6 @@
 
 .main-container {
   max-width: 120rem;
-  margin: auto;
-  width: 92%;
 }
 
 .btn {
@@ -110,15 +218,17 @@
     padding: 1.5rem 8rem;
     font-size: 2rem;
   }
+
   &--med {
-    padding: 1.5rem 5rem;
-    font-size: 1.6rem;
+    padding: 1.5rem 2rem;
+    font-size: 1em;
   }
 
   &--theme {
-    background: variables.$themeClrPrimary;
-    color: #fff;
+    background: variables.$themeFontColorPrimary;
+    color: variables.$themeBackgroundColor;
   }
+
   &--theme-inv {
     color: variables.$themeClrPrimary;
     background: #fff;
@@ -130,24 +240,46 @@
 
 .sec-pad {
   padding: 12rem 0;
-  @include mixins.respond(tab-port) {
+
+  @include mixins.respond(tab) {
     padding: 8rem 0;
   }
 }
 
 .text-primary {
-  color: #fff;
-  font-size: 2.2rem;
-  text-align: center;
+  color: variables.$themeFontColorPrimary;
   width: 100%;
   line-height: 1.6;
+  -webkit-text-stroke: variables.$themeColorBackgroundShadow 0.2px;
 
-  @include mixins.respond(phone) {
-    font-size: 2rem;
+  &_dark {
+    color: variables.$themeBackgroundColor;
   }
 }
 
 
 .d-none {
   display: none;
+}
+
+.background-pattern_secondary {
+  background-color: variables.$themeBackgroundColor;
+  background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0, 0, 0, .4) 50px, rgba(0, 0, 0, .4) 53px, transparent 53px, transparent 63px, rgba(0, 0, 0, .4) 63px, rgba(0, 0, 0, .4) 66px, transparent 66px, transparent 116px, rgba(0, 0, 0, .5) 116px, rgba(0, 0, 0, .5) 166px, rgba(255, 255, 255, .2) 166px, rgba(255, 255, 255, .2) 169px, rgba(0, 0, 0, .5) 169px, rgba(0, 0, 0, .5) 179px, rgba(255, 255, 255, .2) 179px, rgba(255, 255, 255, .2) 182px, rgba(0, 0, 0, .5) 182px, rgba(0, 0, 0, .5) 232px, transparent 232px), repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0, 0, 0, .4) 50px, rgba(0, 0, 0, .4) 53px, transparent 53px, transparent 63px, rgba(0, 0, 0, .4) 63px, rgba(0, 0, 0, .4) 66px, transparent 66px, transparent 116px, rgba(-1, 0, 0, .5) 116px, rgba(0, 0, 0, .5) 166px, rgba(255, 255, 255, .2) 166px, rgba(255, 255, 255, .2) 169px, rgba(0, 0, 0, .5) 169px, rgba(0, 0, 0, .5) 179px, rgba(255, 255, 255, .2) 179px, rgba(255, 255, 255, .2) 182px, rgba(0, 0, 0, .5) 182px, rgba(0, 0, 0, .5) 232px, transparent 232px), repeating-linear-gradient(113deg, transparent, transparent 2px, rgba(0, 0, 0, .2) 2px, rgba(0, 0, 0, .2) 3px, transparent 3px, transparent 5px, rgba(0, 0, 0, .2) 5px);
+  background-size: 70px 120px;
+}
+
+.background-pattern_primary {
+  background-color: variables.$themeBackgroundColor;
+  background-image: repeating-linear-gradient(120deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .1) 1px, transparent 1px, transparent 60px), repeating-linear-gradient(60deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .1) 1px, transparent 1px, transparent 60px), linear-gradient(60deg, rgba(0, 0, 0, .1) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, .1) 75%, rgba(0, 0, 0, .1)), linear-gradient(120deg, rgba(0, 0, 0, .1) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, .1) 75%, rgba(0, 0, 0, .1));
+  background-size: 70px 120px;
+}
+
+.background-pattern_tertiary {
+  background-color: variables.$themeFontColorPrimary;
+  background-image:
+    repeating-linear-gradient(120deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(60deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 60px),
+    linear-gradient(60deg, rgba(0, 0, 0, 0.1) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.1) 75%, rgba(0, 0, 0, 0.1)),
+    linear-gradient(120deg, rgba(0, 0, 0, 0.1) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.1) 75%, rgba(0, 0, 0, 0.1));
+  background-size: 70px 120px;
 }

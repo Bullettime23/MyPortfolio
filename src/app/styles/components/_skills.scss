@@ -1,16 +1,26 @@
 @use "../abstracts/variables";
+@use "../abstracts/mixins";
 
 .skills {
   display: flex;
   flex-wrap: wrap;
+
   &__skill {
-    padding: 1rem 2rem;
+    padding: 0.875em 1.25em;
     margin-bottom: 1.5rem;
     margin-right: 1.5rem;
-    font-size: 1.6rem;
-    background: rgba(#999, 0.2);
+    font-size: 1em;
+    background: variables.$themeBackgroundColor;
     border-radius: variables.$commonBorderRadius;
     font-weight: 600;
-    color: #777;
+    color: variables.$themeFontColorPrimary;
+
+    @include mixins.respond(laptop) {
+      font-size: 1.25em;
+    }
+
+    @include mixins.respond(desktop) {
+      font-size: 1.5em;
+    }
   }
 }

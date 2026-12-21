@@ -2,20 +2,39 @@
 @use "../abstracts/variables";
 
 .header {
-  position: fixed;
+  position: sticky;
+  top: 0;
   width: 100%;
   z-index: 1000;
-  background: #000;
-  background: #fff;
-  box-shadow: 0 10px 100px rgba(0, 0, 0, 0.1);
+  min-height: variables.$headerHeght;
+
+  font-size: 1.5em;
+
+  @include mixins.respond(phone) {
+    font-size: 0.9em;
+  }
+
+  @include mixins.respond(tab) {
+    font-size: 1em;
+  }
+
+  @include mixins.respond(laptop) {
+    font-size: 1.25em;
+  }
+
 
   &__content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 5rem;
-    @include mixins.respond(tab-port) {
-      padding: 0 2rem;
+    padding: 1rem 2.875rem;
+
+    @include mixins.respond(phone) {
+      padding: 0 1.5rem;
+    }
+
+    @include mixins.respond(tab) {
+      padding: 0 1.5rem;
     }
   }
 
@@ -23,13 +42,14 @@
     display: flex;
     align-items: center;
     cursor: pointer;
-    color: #333;
+    color: variables.$themeFontColorPrimary;
     transition: color .3s;
 
     &:hover {
-      color: variables.$themeClrPrimary;
+      color: variables.$themeFontColorTetriary;
     }
   }
+
   &__logo-img-cont {
     width: 5rem;
     height: 5rem;
@@ -38,12 +58,13 @@
     margin-right: 1.5rem;
     background: variables.$themeClrPrimary;
 
-    @include mixins.respond(tab-port) {
+    @include mixins.respond(tab) {
       width: 4.5rem;
       height: 4.5rem;
       margin-right: 1.2rem;
     }
   }
+
   &__logo-img {
     width: 100%;
     height: 100%;
@@ -51,34 +72,36 @@
     object-position: center;
     display: block;
   }
+
   &__logo-sub {
-    font-size: 1.8rem;
     text-transform: uppercase;
-    font-weight: 700;
+    font-weight: bold;
     letter-spacing: 1px;
   }
+
   &__links {
     display: flex;
+
     @include mixins.respond(phone) {
       display: none;
     }
   }
+
   &__link {
-    padding: 2.2rem 3rem;
+    padding: 0.8em 1em;
     display: inline-block;
-    font-size: 1.6rem;
-    color: #333;
+    color: variables.$themeFontColorPrimary;
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-weight: 700;
+    font-weight: bold;
     transition: color .3s;
 
     &:hover {
-      color: variables.$themeClrPrimary;
+      color: variables.$themeFontColorTetriary;
     }
-    @include mixins.respond(tab-port) {
-      padding: 3rem 1.8rem;
-      font-size: 1.5rem;
+
+    @include mixins.respond(tab) {
+      font-size: 0.85em;
     }
   }
 
@@ -92,15 +115,19 @@
       display: block;
     }
   }
+
   &__main-ham-menu {
     width: 100%;
+    color: variables.$themeFontColorPrimary;
   }
+
   &__main-ham-menu-close {
     width: 100%;
+    color: variables.$themeFontColorPrimary;
   }
 
   &__sm-menu {
-    background: #fff;
+    // background: variables.$themeBackgroundColor;
     position: absolute;
     width: 100%;
     top: 100%;
@@ -114,37 +141,44 @@
     &--active {
       visibility: hidden;
       opacity: 0;
-   
+
       @include mixins.respond(phone) {
         visibility: visible;
         opacity: 1;
       }
     }
   }
+
   &__sm-menu-link {
     a {
       display: block;
       text-decoration: none;
-      padding: 2.5rem 3rem;
-      font-size: 1.6rem;
-      color: #333;
+      background: variables.$themeFontColorPrimary;
+      background: linear-gradient(90deg, variables.$themeFontColorPrimary 0%, variables.$themeBackgroundColor 70%);
+      padding: 1em 2em;
+      color: variables.$themeFontColorPrimary;
       text-align: right;
-      border-bottom: 1px solid #eee;
-      font-weight: 700;
+      border-bottom: 1px solid variables.$themeFontColorPrimary;
+      font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 2px;
-      transition: color .3s;
-      
+      transition-property: color, background;
+      transition-duration: 300ms;
+
+
       &:hover {
-        color: variables.$themeClrPrimary;
+        color: variables.$themeBackgroundColor;
+        background: linear-gradient(90deg, variables.$themeBackgroundColor 0%, variables.$themeFontColorPrimary 70%);;
       }
     }
+
     &:first-child {
       a {
-        border-top: 1px solid #eee;
+        border-top: 1px solid variables.$themeFontColorPrimary;
       }
     }
   }
+
   &__sm-menu-link-last {
     border-bottom: 0;
   }

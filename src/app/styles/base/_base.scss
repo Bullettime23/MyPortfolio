@@ -9,30 +9,28 @@
   font-family: inherit;
 }
 
-html {
-  // This defines what 1rem is
-  font-size: 62.5%; //1 rem = 10px; 10px/16px = 62.5%
-  scroll-behavior: smooth;
+// html {
+//   // This defines what 1rem is
+//   font-size: 62.5%; //1 rem = 10px; 10px/16px = 62.5%
+//   scroll-behavior: smooth;
 
-  @include mixins.respond(tab-land) {
-    // width < 1200?
-    font-size: 59%; //1 rem =
-  }
+//   @include mixins.respond(laptop) {
+//     font-size: 59%; //1 rem =
+//   }
 
-  @include mixins.respond(tab-port) {
-    // width < 900?
-    font-size: 56%; //1 rem =
-  }
+//   @include mixins.respond(tab) {
+//     font-size: 56%; //1 rem =
+//   }
 
-  @include mixins.respond(big-desktop) {
-    font-size: 65%; //1rem =
-  }
-}
+//   @include mixins.respond(desktop) {
+//     font-size: 65%; //1rem =
+//   }
+// }
 
 body {
   box-sizing: border-box;
   position: relative;
-  line-height: 1.5;
+  // line-height: 1.5;
   font-family: sans-serif;
   overflow-x: hidden;
   overflow-y: scroll;

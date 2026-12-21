@@ -6,7 +6,6 @@ import { RouterLink } from '@angular/router';
   selector: 'app-header',
   imports: [RouterLink, NgClass],
   templateUrl: './header.html',
-  styleUrl: './header.scss',
 })
 export class HeaderComponent {
   public IsHamMenuOpen = signal(false);

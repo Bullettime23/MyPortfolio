@@ -1,12 +1,8 @@
-<section class="header">
+<header class="header background-pattern_secondary">
   <div class="header__content">
     <div class="header__logo-container" routerLink="/">
       <div class="header__logo-img-cont">
-        <img
-          src="./assets/jpeg/lev-medvedev.jpg"
-          alt="Lev Medvedev Logo"
-          class="header__logo-img"
-        />
+        <img src="./assets/jpeg/lev-medvedev.jpg" alt="Lev Medvedev Logo" class="header__logo-img" />
       </div>
       <span class="header__logo-sub">Lev Medvedev</span>
     </div>
@@ -21,23 +17,23 @@
         <li class="header__link-wrapper">
           <a href="./#about" class="header__link">About </a>
         </li>
-        <li class="header__link-wrapper">
-          <a href="./#contact" class="header__link"> Contact </a>
-        </li>
       </ul>
       <div class="header__main-ham-menu-cont" (click)="toggleHamMenu()">
-        <img
-          src="./assets/svg/ham-menu.svg"
-          alt="hamburger menu"
-          class="header__main-ham-menu"
-          [ngClass]="{ 'd-none': IsHamMenuOpen() }"
-        />
-        <img
-          src="./assets/svg/ham-menu-close.svg"
-          alt="hamburger menu close"
-          class="header__main-ham-menu-close d-none"
-          [ngClass]="{ 'd-none': !IsHamMenuOpen() }"
-        />
+        <svg alt="hamburger menu" class="header__main-ham-menu" [ngClass]="{ 'd-none': IsHamMenuOpen() }"
+          xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+
+        <svg class="header__main-ham-menu-close d-none" [ngClass]="{ 'd-none': !IsHamMenuOpen() }"
+          xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+
       </div>
     </div>
   </div>
@@ -45,9 +41,9 @@
     <div class="header__sm-menu-content">
       <ul class="header__sm-menu-links">
         @for (link of menuLinks; track link.title) {
-          <li class="header__sm-menu-link">
-            <a [routerLink]="link.link" [fragment]="link.fragment" (click)="closeMenu()">{{ link.title }}</a>
-          </li>
+        <li class="header__sm-menu-link">
+          <a [routerLink]="link.link" [fragment]="link.fragment" (click)="closeMenu()">{{ link.title }}</a>
+        </li>
         }
         <!-- <li class="header__sm-menu-link">
           <a routerLink="./" (click)="closeMenu()"> Home </a>
@@ -67,4 +63,4 @@
       </ul>
     </div>
   </div>
-</section>
+</header>

@@ -2,17 +2,14 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-about',
-  template: ` <section id="about" class="about sec-pad">
+  template: ` <section id="about" class="about padding-sides-primary background-pattern_tertiary">
     <div class="main-container">
-      <h2 class="heading heading-sec heading-sec__mb-med">
-        <span class="heading-sec__main">About Me</span>
-        <span class="heading-sec__sub"> Here you can find more info about me and what I do </span>
-      </h2>
+      <h2 class="heading heading-secondary heading-secondary_dark mt-med mb-med">about me and what I do</h2>
       <div class="about__content">
         <div class="about__content-main">
-          <h3 class="about__content-title">Get to know me!</h3>
+          <h3 class="about__content-title heading-tertiary heading-tertiary_dark mb-med">Get to know me!</h3>
           <div class="about__content-details">
-            <p class="about__content-details-para">
+            <p class="about__content-details-para text-primary text-primary_dark">
               Hello! It's
               <strong>Lev Medvedev</strong>
               and I'm a creative <strong> Game Developer </strong> located in Kazakhstan. I used to
@@ -26,10 +23,10 @@ import { Component } from '@angular/core';
               <strong>contact</strong> me here via the form below or any of my socials.
             </p>
           </div>
-          <a href="./#contact" class="btn btn--med btn--theme dynamicBgClr">Contact</a>
+          <!-- <a href="./#contact" class="btn btn--med btn--theme dynamicBgClr">Contact</a> -->
         </div>
         <div class="about__content-skills">
-          <h3 class="about__content-title">My Skills</h3>
+          <h3 class="about__content-title heading-tertiary heading-tertiary_dark mb-med">My Skills</h3>
           <div class="skills">
             <div class="skills__skill">C#</div>
             <div class="skills__skill">Unity 3D</div>
