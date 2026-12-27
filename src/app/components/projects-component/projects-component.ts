@@ -12,12 +12,17 @@ import { RouterLink } from '@angular/router';
       <div class="projects__content">
         <div class="projects__row">
           <div class="projects__row-img-cont">
+            <picture class="projects__row-img img-border-radius">
+              <source media="(max-width: 480px)" srcset="./assets/png/Circus_maniac/Preview_small.png"/>
+              <source media="(max-width: 1799px)" srcset="./assets/png/Circus_maniac/Preview_medium.png"/>
+              <source media="(min-width: 1800px)" srcset="./assets/png/Circus_maniac/Preview_large.png"/>
             <img
-              src="./assets/png/Circus_maniac/Preview_large.png"
-              alt="Circus Maniac"
               class="projects__row-img img-border-radius"
-              loading="lazy"
+              src="./assets/png/Circus_maniac/Preview_small.png"
+              alt="Circus Maniac"              
+              
             />
+            </picture>
           </div>
           <div class="projects__row-content">
             <h3 class="projects__row-content-title heading-tertiary mb-med">Circus Maniac</h3>
@@ -31,12 +36,17 @@ import { RouterLink } from '@angular/router';
         </div>
         <div class="projects__row">
           <div class="projects__row-img-cont">
-            <img
-              src="./assets/png/Simple_arcade/Preview.png"
+            <picture class="projects__row-img img-border-radius">
+              <source media="(max-width: 480px)" srcset="./assets/png/Simple_arcade/Preview_small.png"/>
+              <source media="(max-width: 1799px)" srcset="./assets/png/Simple_arcade/Preview_medium.png"/>
+              <source media="(min-width: 1800px)" srcset="./assets/png/Simple_arcade/Preview_large.png"/>
+              <img
+              src="./assets/png/Simple_arcade/Preview_small.png"
               alt="Simple Arcade"
               class="projects__row-img img-border-radius"
-              loading="lazy"
+              
             />
+            </picture>
           </div>
           <div class="projects__row-content">
             <h3 class="projects__row-content-title heading-tertiary mb-med">Simple arcade</h3>
@@ -51,12 +61,16 @@ import { RouterLink } from '@angular/router';
         </div>
         <div class="projects__row">
           <div class="projects__row-img-cont">
+            <picture class="projects__row-img img-border-radius">
+              <source media="(max-width: 480px)" srcset="./assets/png/Ball_blast/Preview_small.png"/>
+              <source media="(max-width: 1799px)" srcset="./assets/png/Ball_blast/Preview_medium.png"/>
+              <source media="(min-width: 1800px)" srcset="./assets/png/Ball_blast/Preview_large.png"/>
             <img
-              src="./assets/png/Ball_blast/Preview.png"
+              src="./assets/png/Ball_blast/Preview_small.png"
               alt="Ball blast clone"
-              class="projects__row-img img-border-radius"
-              loading="lazy"
+              class="projects__row-img img-border-radius"              
             />
+            </picture>
           </div>
           <div class="projects__row-content">
             <h3 class="projects__row-content-title heading-tertiary mb-med">Ball blast clone</h3>
@@ -71,4 +85,4 @@ import { RouterLink } from '@angular/router';
 </main>`,
   imports: [RouterLink],
 })
-export class ProjectsComponent {}
+export class ProjectsComponent { }

@@ -2,21 +2,17 @@
   <div class="header__content">
     <div class="header__logo-container" routerLink="/">
       <div class="header__logo-img-cont">
-        <img src="./assets/jpeg/lev-medvedev.jpg" alt="Lev Medvedev Logo" class="header__logo-img" />
+        <img src="./assets/png/Profile_01.png" alt="Lev Medvedev Logo" class="header__logo-img" />
       </div>
       <span class="header__logo-sub">Lev Medvedev</span>
     </div>
     <div class="header__main">
       <ul class="header__links">
+        @for (link of menuLinks; track link.title) {
         <li class="header__link-wrapper">
-          <a href="./" class="header__link"> Home </a>
+          <a (click)="scrollToAnchor(link)" class="header__link">{{ link.title }}</a>
         </li>
-        <li class="header__link-wrapper">
-          <a href="./#projects" class="header__link"> Projects </a>
-        </li>
-        <li class="header__link-wrapper">
-          <a href="./#about" class="header__link">About </a>
-        </li>
+        }
       </ul>
       <div class="header__main-ham-menu-cont" (click)="toggleHamMenu()">
         <svg alt="hamburger menu" class="header__main-ham-menu" [ngClass]="{ 'd-none': IsHamMenuOpen() }"
@@ -42,7 +38,7 @@
       <ul class="header__sm-menu-links">
         @for (link of menuLinks; track link.title) {
         <li class="header__sm-menu-link">
-          <a [routerLink]="link.link" [fragment]="link.fragment" (click)="closeMenu()">{{ link.title }}</a>
+          <a (click)="scrollToAnchor(link); closeMenu()">{{ link.title }}</a>
         </li>
         }
         <!-- <li class="header__sm-menu-link">

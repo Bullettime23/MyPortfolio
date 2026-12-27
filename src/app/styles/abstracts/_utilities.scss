@@ -110,6 +110,22 @@
   }
 }
 
+.mb-sm {
+  margin-bottom: 2rem;
+
+  @include mixins.respond(tab) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.mt-sm {
+  margin-top: 2rem;
+
+  @include mixins.respond(tab) {
+    margin-top: 1.5rem;
+  }
+}
+
 .heading-sec {
   &__main {
     display: block;
@@ -169,7 +185,7 @@
 
 .padding-sides-primary {
   @include mixins.respond(phone) {
-    padding: 1.125rem 1.5rem;
+    padding: 1rem 1.125rem;
   }
 
   @include mixins.respond(tab) {

@@ -1,29 +1,60 @@
-import { NgClass } from '@angular/common';
-import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { NgClass, ViewportScroller } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { filter, Subscription, take } from 'rxjs';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, NgClass],
+  imports: [NgClass],
   templateUrl: './header.html',
 })
 export class HeaderComponent {
   public IsHamMenuOpen = signal(false);
 
+  viewportScroller = inject(ViewportScroller);
+  router = inject(Router);
+
+  ngOnInit() {
+    this.viewportScroller.setOffset([0, 100])
+  }
 
   public toggleHamMenu() {
     this.IsHamMenuOpen.update(open => !open);
   }
 
   public closeMenu() {
-    this.IsHamMenuOpen.set(false);
+    setTimeout(() => this.IsHamMenuOpen.set(false), 100);
   }
+
+  public scrollToAnchor(link: { link: string; title: string; fragment: string }) {
+
+    if (this.router.url != '/') {
+      this.router.events
+        .pipe(
+          filter((event) => event instanceof NavigationEnd),
+          take(1)
+        )
+        .subscribe({
+          next: () => {
+            this.viewportScroller.scrollToAnchor(link.fragment, { behavior: 'smooth' });
+          },
+        })
+
+      this.router.navigate(['./']);
+      return;
+    }
+
+
+    this.viewportScroller.scrollToAnchor(link.fragment, { behavior: 'smooth' });
+  }
+
+
 
   public menuLinks: { link: string; title: string; fragment: string }[] = [
     {
       title: 'Home',
       link: './',
-      fragment: '',
+      fragment: 'home',
     },
     {
       title: 'Projects',
@@ -35,6 +66,6 @@ export class HeaderComponent {
       link: './',
       fragment: 'about',
     },
-    { title: 'Contact', link: './', fragment: 'contact' },
+    { title: 'Socials', link: './', fragment: 'footer' },
   ];
 }

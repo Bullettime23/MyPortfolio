@@ -1,0 +1,124 @@
+@use "../../styles/abstracts/variables";
+@use "../../styles/abstracts/mixins";
+
+.project-hero {
+    position: relative;
+    color: variables.$themeFontColorPrimary;
+    min-height: 350px;
+
+    &__banner {
+        width: 100%;
+        height: auto;
+
+
+        @include mixins.respond(tab) {
+            min-height: 350px;
+        }
+    }
+
+    &__content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(variables.$themeBackgroundColor, 0.6);
+        text-align: center;
+
+        font-size: 0.85em;
+
+        @include mixins.respond(tab) {
+            font-size: 0.875em;
+        }
+
+        @include mixins.respond(laptop) {
+            font-size: 1em;
+        }
+
+        @include mixins.respond(desktop) {
+            font-size: 1.5em;
+        }
+
+        &__title {
+            font-size: 1.5em;
+
+            // @include mixins.respond(laptop) {
+            //     font-size: 1.875em;
+            // }
+
+            // @include mixins.respond(desktop) {
+            //     font-size: 2.25em;
+            // }
+        }
+
+        &__columns {
+            margin-top: 3em;
+            display: flex;
+            justify-content: space-between;
+            gap: 3em;
+            text-align: start;
+
+            @include mixins.respond(laptop) {
+                margin-top: 5em;
+            }
+
+            @include mixins.respond(desktop) {
+                margin-top: 5em;
+            }
+
+
+            .paragraph-titled {
+                &__title {
+                    font-size: 1em;
+                }
+
+                &__text {
+                    font-size: 0.75em;
+                }
+            }
+        }
+
+        &__column_left {
+            .paragraph-titled:not(:first-child) {
+                margin-top: 1em;
+
+                @include mixins.respond(laptop) {
+                    margin-top: 1.5em;
+                }
+
+                @include mixins.respond(desktop) {
+                    margin-top: 3em;
+                }
+            }
+        }
+
+        &__column_right {
+            min-width: 15%;
+
+            .paragraph-titled:not(:first-child) {
+                margin-top: 1em;
+
+                @include mixins.respond(laptop) {
+                    margin-top: 1.5em;
+                }
+
+                @include mixins.respond(desktop) {
+                    margin-top: 3em;
+                }
+            }
+
+        }
+
+        .paragraph-titled_large {
+            flex-grow: 2;
+
+            span {
+                display: inline-block;
+                margin-top: 1em;
+            }
+        }
+    }
+
+
+
+}

@@ -8,7 +8,8 @@ export interface Project {
   videos: string[];
   overview: string;
   toolsUsed: string[];
-  githubLink: string; 
+  githubLink?: string;
+  // itchLink?: string;
 }
 
 

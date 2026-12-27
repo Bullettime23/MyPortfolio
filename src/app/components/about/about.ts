@@ -28,9 +28,9 @@ import { Component } from '@angular/core';
         <div class="about__content-skills">
           <h3 class="about__content-title heading-tertiary heading-tertiary_dark mb-med">My Skills</h3>
           <div class="skills">
-            <div class="skills__skill">C#</div>
-            <div class="skills__skill">Unity 3D</div>
-            <div class="skills__skill">Blender</div>
+            <div class="skills__skill skills__skill_dark">C#</div>
+            <div class="skills__skill skills__skill_dark">Unity 3D</div>
+            <div class="skills__skill skills__skill_dark">Blender</div>
           </div>
         </div>
       </div>

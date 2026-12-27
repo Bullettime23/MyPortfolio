@@ -10,10 +10,8 @@
     margin-bottom: 1.5rem;
     margin-right: 1.5rem;
     font-size: 1em;
-    background: variables.$themeBackgroundColor;
     border-radius: variables.$commonBorderRadius;
     font-weight: 600;
-    color: variables.$themeFontColorPrimary;
 
     @include mixins.respond(laptop) {
       font-size: 1.25em;
@@ -21,6 +19,16 @@
 
     @include mixins.respond(desktop) {
       font-size: 1.5em;
+    }
+
+    &_light {
+      color: variables.$themeBackgroundColor;
+      background: variables.$themeFontColorPrimary;
+    }
+
+    &_dark {
+      background: variables.$themeBackgroundColor;
+      color: variables.$themeFontColorPrimary;
     }
   }
 }

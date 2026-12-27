@@ -1,58 +1,53 @@
-<section class="project-details" id="overview">
-  <div class="main-container">
+<section class="project-details padding-sides-primary background-pattern_primary" id="overview">
+  <div class="main-container mt-bg mb-bg">
     <div class="project-details__content">
       <div class="project-details__content-gallery">
-        <p-galleria
-          [value]="project()!.videos.concat(project()!.images)"
-          [containerStyle]="{ maxWidth: '70rem', margin: 'auto'}"
-          [numVisible]="3"
-        >
+        <p-galleria [value]="project()!.videos.concat(project()!.images)"
+          [containerStyle]="{ maxWidth: '70rem', margin: 'auto'}" [numVisible]="3">
           <ng-template #item let-item>
             @if (item.endsWith('.mp4')) {
-              <video width="100%" controls preload="metadata">
-                <source [src]="item" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+            <video class="thumbnail-item" width="100%" controls preload="metadata">
+              <source [src]="item" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
             } @else {
-              <img [src]="item" style="width: 100%" />
+            <img [src]="item" style="width: 100%" />
             }
           </ng-template>
           <ng-template #thumbnail let-item>
             @if (item.endsWith('.mp4')) {
-              <video width="180" preload="metadata">
-                <source [src]="item" type="video/mp4" />
-              </video>
+            <video width="180" preload="metadata" class="thumbnail-item">
+              <source [src]="item" type="video/mp4" />
+            </video>
             } @else {
-              <img width="180" [src]="item" />
+            <img width="180" [src]="item" class="thumbnail-item" />
             }
           </ng-template>
         </p-galleria>
       </div>
 
-      <div class="project-details__content-main">
-        <div class="project-details__desc">
-          <h3 class="project-details__content-title">Project Overview</h3>
-          <p class="project-details__desc-para">
+      <div class="project-details__content-main mt-med">
+        <div class="project-details__overview">
+          <h3 class="project-details__content-title heading-tertiary">Project Overview</h3>
+          <p class="project-details__description text-primary mt-sm">
             {{ project()?.overview }}
           </p>
         </div>
-        <div class="project-details__tools-used">
-          <h3 class="project-details__content-title">Tools Used</h3>
-          <div class="skills">
+        <div class="project-details__tools-used mt-med">
+          <h3 class="project-details__content-title heading-tertiary">Tools Used</h3>
+          <div class="project-details__skills skills mt-sm">
             @for (toolName of project()?.toolsUsed; track toolName) {
-              <div class="skills__skill">{{ toolName }}</div>
+            <div class="skills__skill skills__skill_light">{{ toolName }}</div>
             }
           </div>
         </div>
         <div class="project-details__links">
-          <h3 class="project-details__content-title">See Live</h3>
-          <!-- <a href="#" class="btn btn--med btn--theme project-details__links-btn" target="_blank">Live Link</a> -->
-          <a
-            [href]="project()?.githubLink"
-            class="btn btn--med btn--theme-inv project-details__links-btn"
-            target="_blank"
-            >Github code</a
-          >
+          <h3 class="project-details__content-title heading-tertiary">See Live</h3>
+          <div class="project-details__links__labels mt-sm">
+            <a [href]="project()?.githubLink" class="btn btn--med btn--theme-inv project-details__links-btn"
+              target="_blank">Github code</a>
+
+          </div>
         </div>
       </div>
     </div>

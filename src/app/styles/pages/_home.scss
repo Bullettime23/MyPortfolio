@@ -19,53 +19,42 @@
     text-align: end;
   }
 
-  &__socials {
-    position: absolute;
-    top: 40%;
-    border: 2px solid variables.$themeFontColorPrimary;
-    border-left: 2px solid variables.$themeFontColorPrimary;
-    transform: translateY(-50%);
+  // &__socials {
+  //   position: absolute;
+  //   top: 40%;
+  //   border: 2px solid variables.$themeFontColorPrimary;
+  //   border-left: 2px solid variables.$themeFontColorPrimary;
+  //   transform: translateY(-50%);
 
-    @include mixins.respond(tab) {
-      display: none;
-    }
-  }
+  //   @include mixins.respond(tab) {
+  //     display: none;
+  //   }
+  // }
 
-  &__mouse-scroll-cont {
-    position: absolute;
-    bottom: 3%;
-    left: 50%;
-    transform: translateX(-50%);
+  // &__social {
+  //   width: 5rem;
+  // }
 
-    @include mixins.respond(phone) {
-      display: none;
-    }
-  }
+  // &__social-icon-link {
+  //   width: 100%;
+  //   display: block;
+  //   padding: 1.2rem;
+  //   border-bottom: 2px solid variables.$themeFontColorPrimary;
+  //   transition: background 0.3s;
 
-  &__social {
-    width: 5rem;
-  }
+  //   &:hover {
+  //     background: variables.$themeFontColorTetriary;
+  //   }
 
-  &__social-icon-link {
-    width: 100%;
-    display: block;
-    padding: 1.2rem;
-    border-bottom: 2px solid variables.$themeFontColorPrimary;
-    transition: background 0.3s;
+  //   &--bd-none {
+  //     border-bottom: 0;
+  //   }
+  // }
 
-    &:hover {
-      background: variables.$themeFontColorTetriary;
-    }
-
-    &--bd-none {
-      border-bottom: 0;
-    }
-  }
-
-  &__social-icon {
-    width: 100%;
-    color: variables.$themeFontColorPrimary;
-  }
+  // &__social-icon {
+  //   width: 100%;
+  //   color: variables.$themeFontColorPrimary;
+  // }
 
   &__content {
     position: absolute;
@@ -127,9 +116,25 @@
         }
 
         &__link {
+          cursor: pointer;
           display: flex;
           gap: 10px;
           align-items: end;
+
+          .icon {
+            width: 24px;
+            height: 24px;
+
+            @include mixins.respond(laptop) {
+              width: 36px;
+              height: 36px;
+            }
+
+            @include mixins.respond(desktop) {
+              width: 36px;
+              height: 36px;
+            }
+          }
         }
       }
     }
