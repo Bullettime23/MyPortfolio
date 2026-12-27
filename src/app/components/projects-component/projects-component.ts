@@ -34,7 +34,8 @@ import { RouterLink } from '@angular/router';
             >
           </div>
         </div>
-        <div class="projects__row">
+        <!-- TODO: configure projects data to display -->
+        <!-- <div class="projects__row">
           <div class="projects__row-img-cont">
             <picture class="projects__row-img img-border-radius">
               <source media="(max-width: 480px)" srcset="./assets/png/Simple_arcade/Preview_small.png"/>
@@ -79,7 +80,7 @@ import { RouterLink } from '@angular/router';
               >Project details</a
             >
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
 </main>`,

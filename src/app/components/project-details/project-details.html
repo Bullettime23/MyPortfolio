@@ -2,7 +2,7 @@
   <div class="main-container mt-bg mb-bg">
     <div class="project-details__content">
       <div class="project-details__content-gallery">
-        <p-galleria [value]="project()!.videos.concat(project()!.images)"
+        <p-galleria [value]="mediaUrls()"
           [containerStyle]="{ maxWidth: '70rem', margin: 'auto'}" [numVisible]="3">
           <ng-template #item let-item>
             @if (item.endsWith('.mp4')) {
@@ -36,16 +36,17 @@
         <div class="project-details__tools-used mt-med">
           <h3 class="project-details__content-title heading-tertiary">Tools Used</h3>
           <div class="project-details__skills skills mt-sm">
-            @for (toolName of project()?.toolsUsed; track toolName) {
+            @for (toolName of project()?.tools; track toolName) {
             <div class="skills__skill skills__skill_light">{{ toolName }}</div>
             }
           </div>
         </div>
         <div class="project-details__links">
           <h3 class="project-details__content-title heading-tertiary">See Live</h3>
-          <div class="project-details__links__labels mt-sm">
-            <a [href]="project()?.githubLink" class="btn btn--med btn--theme-inv project-details__links-btn"
-              target="_blank">Github code</a>
+          <div class="project-details__links__buttons mt-sm">
+            @for (link of project()!.links; track link.label) {
+            <a [href]="link.url" class="btn btn--med btn--theme dynamicBgClr" target="_blank">{{link.label}}</a>
+            }
 
           </div>
         </div>

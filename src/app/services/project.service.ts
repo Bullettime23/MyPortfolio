@@ -1,15 +1,44 @@
 import { Injectable } from '@angular/core';
 import { projects } from '../utility/projects';
 
+export interface ISrcSet {
+  small: string;
+  medium: string;
+  large: string;
+}
+
+export interface ISrcSets {
+  small: string[];
+  medium: string[];
+  large: string[];
+}
+
 export interface Project {
   title: string;
   description: string;
-  images: string[];
-  videos: string[];
+  heroInfo: {
+    role: string;
+    genre: string;
+    focus: string;
+    descriptionTop: string;
+    descriptionBottom?: string;
+    year: string;
+    status: string;
+    platform: string;
+    timeframe: string;
+    engine: string;
+  }
+  media: {
+    previewUrls: ISrcSet;
+    screenshotUrls: ISrcSets;
+    videoUrls?: ISrcSets;
+  }
   overview: string;
-  toolsUsed: string[];
-  githubLink?: string;
-  // itchLink?: string;
+  tools: string[];
+  links: {
+    label: string;
+    url: string;
+  }[]
 }
 
 

@@ -1,61 +1,60 @@
+@if (project(); as currentProject) {
+
 <section class="project-hero">
     <picture class="project-hero__banner">
-        <source media="(max-width: 480px)" srcset="./assets/png/Circus_maniac/Preview_small.png" />
-        <source media="(max-width: 1799px)" srcset="./assets/png/Circus_maniac/Preview_medium.png" />
-        <source media="(min-width: 1800px)" srcset="./assets/png/Circus_maniac/Preview_large.png" />
-        <img src="./assets/png/Circus_maniac/Preview_small.png" alt="Preview" class="project-hero__banner" />
+        <source media="(max-width: 480px)" [srcset]="currentProject.media.previewUrls.small" />
+        <source media="(max-width: 1799px)" [srcset]="currentProject.media.previewUrls.medium" />
+        <source media="(min-width: 1800px)" [srcset]="currentProject.media.previewUrls.large" />
+        <img src="./assets/png/Circus_maniac/Preview_small.png" alt="Preview" class="project-hero__banner__image" />
     </picture>
     <section class="project-hero__content padding-sides-primary">
 
-        <h2 class="project-hero__content__title">Circus Maniac</h2>
+        <h2 class="project-hero__content__title">{{currentProject.title}}</h2>
         <div class="project-hero__content__columns">
             <article class="project-hero__content__column_left">
                 <div class="paragraph-titled">
                     <h3 class="paragraph-titled__title">Role:</h3>
-                    <p class="paragraph-titled__text">Gameplay Programmer, Game Designer</p>
+                    <p class="paragraph-titled__text">{{currentProject.heroInfo.role}}</p>
                 </div>
-                <div class="paragraph-titled">
+                <div class="paragraph-titled hide-on-phone">
                     <h3 class="paragraph-titled__title">Genre:</h3>
-                    <p class="paragraph-titled__text">Horror</p>
+                    <p class="paragraph-titled__text">{{currentProject.heroInfo.genre}}</p>
                 </div>
                 <div class="paragraph-titled">
                     <h3 class="paragraph-titled__title">Focus:</h3>
-                    <p class="paragraph-titled__text">Asset implementation, Character controls, Trap behaviour,
-                        Interaction
-                        with
-                        keys/locks</p>
+                    <p class="paragraph-titled__text">{{currentProject.heroInfo.focus}}</p>
                 </div>
-                <div class="paragraph-titled paragraph-titled_large">
+                <div class="paragraph-titled paragraph-titled_large hide-on-phone">
                     <h3 class="paragraph-titled__title">Description:</h3>
-                    <p class="paragraph-titled__text">You woke up alone, locked inside the circus full of deadly traps!
-                        Can you
-                        open the exit gates and escape before the attempts run out?
+                    <p class="paragraph-titled__text">
+                        {{currentProject.heroInfo.descriptionTop}}
 
-                        <span>A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity Game
-                            Jam.**</span>
+                        @if (currentProject.heroInfo.descriptionBottom) {
+                        <span>{{currentProject.heroInfo.descriptionBottom}}</span>
+                        }
                     </p>
                 </div>
             </article>
-            <article class="project-hero__content__column_right">
+            <article class="project-hero__content__column_right hide-on-phone">
                 <div class="paragraph-titled">
                     <h3 class="paragraph-titled__title">Year:</h3>
-                    <p class="paragraph-titled__text">2026</p>
+                    <p class="paragraph-titled__text">{{currentProject.heroInfo.year}}</p>
                 </div>
                 <div class="paragraph-titled">
                     <h3 class="paragraph-titled__title">Status:</h3>
-                    <p class="paragraph-titled__text">Game Jam Release</p>
+                    <p class="paragraph-titled__text">{{currentProject.heroInfo.status}}</p>
                 </div>
                 <div class="paragraph-titled">
                     <h3 class="paragraph-titled__title">Platform:</h3>
-                    <p class="paragraph-titled__text">WebGL</p>
+                    <p class="paragraph-titled__text">{{currentProject.heroInfo.platform}}</p>
                 </div>
                 <div class="paragraph-titled">
                     <h3 class="paragraph-titled__title">Timeframe:</h3>
-                    <p class="paragraph-titled__text">1 Week</p>
+                    <p class="paragraph-titled__text">{{currentProject.heroInfo.timeframe}}</p>
                 </div>
                 <div class="paragraph-titled">
                     <h3 class="paragraph-titled__title">Engine:</h3>
-                    <p class="paragraph-titled__text">Unity</p>
+                    <p class="paragraph-titled__text">{{currentProject.heroInfo.engine}}</p>
                 </div>
 
             </article>
@@ -63,3 +62,7 @@
         </div>
     </section>
 </section>
+}
+@else {
+Loading...
+}

@@ -4,15 +4,21 @@
 .project-hero {
     position: relative;
     color: variables.$themeFontColorPrimary;
-    min-height: 350px;
+    // min-height: 350px;
 
     &__banner {
+        display: block;
         width: 100%;
         height: auto;
 
 
         @include mixins.respond(tab) {
             min-height: 350px;
+        }
+
+        &__image {
+            width: 100%;
+            height: auto;
         }
     }
 
@@ -106,7 +112,6 @@
                     margin-top: 3em;
                 }
             }
-
         }
 
         .paragraph-titled_large {
@@ -118,7 +123,4 @@
             }
         }
     }
-
-
-
 }
