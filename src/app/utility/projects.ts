@@ -3,15 +3,14 @@ import { Project } from '../services/project.service';
 export const projects: Record<string, Project> = {
   'Circus_maniac': {
     title: 'Circus maniac',
-    description:
+    plot:
       "You woke up alone, locked inside the circus full of deadly traps! Can you open the exit gates and escape before the attempts run out?",
+      description:  "A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity GameJam.**",
 
     heroInfo: {
       role: "Gameplay Programmer, Game Designer",
       genre: "Horror",
       focus: "Asset implementation, Character controls, Trap behaviour, Interaction with keys/locks",
-      descriptionTop: "You woke up alone, locked inside the circus full of deadly traps! Can you open the exit gates and escape before the attempts run out?",
-      descriptionBottom: "A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity GameJam.**",
       year: '2026',
       status: 'Game Jam Release',
       platform: 'WebGL',

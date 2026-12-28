@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ProjectService } from '../../services/project.service';
 
 @Component({
   selector: 'app-projects',
@@ -10,30 +11,34 @@ import { RouterLink } from '@angular/router';
       </h1>
 
       <div class="projects__content">
-        <div class="projects__row">
+        @for (project of projects; track project.title) {
+          <div class="projects__row">
           <div class="projects__row-img-cont">
             <picture class="projects__row-img img-border-radius">
-              <source media="(max-width: 480px)" srcset="./assets/png/Circus_maniac/Preview_small.png"/>
-              <source media="(max-width: 1799px)" srcset="./assets/png/Circus_maniac/Preview_medium.png"/>
-              <source media="(min-width: 1800px)" srcset="./assets/png/Circus_maniac/Preview_large.png"/>
+              <source media="(max-width: 480px)" [srcset]="project.media.previewUrls.small"/>
+              <source media="(max-width: 1799px)" [srcset]="project.media.previewUrls.medium"/>
+              <source media="(min-width: 1800px)" [srcset]="project.media.previewUrls.large"/>
             <img
               class="projects__row-img img-border-radius"
-              src="./assets/png/Circus_maniac/Preview_small.png"
-              alt="Circus Maniac"              
+              [src]="project.media.previewUrls.small"
+              [alt]="project.title.concat(' preview')"            
               
             />
             </picture>
           </div>
           <div class="projects__row-content">
-            <h3 class="projects__row-content-title heading-tertiary mb-med">Circus Maniac</h3>
+            <h3 class="projects__row-content-title heading-tertiary mb-med">{{project.title}}</h3>
             <p class="projects__row-content-desc text-primary mb-med">
-              A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity Game Jam**.
+              {{project.description}}
+              <!-- A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity Game Jam**. -->
             </p>
             <a routerLink="project/Circus_maniac" class="btn btn--med btn--theme dynamicBgClr"
               >Project details</a
             >
           </div>
         </div>
+        }
+        
         <!-- TODO: configure projects data to display -->
         <!-- <div class="projects__row">
           <div class="projects__row-img-cont">
@@ -86,4 +91,7 @@ import { RouterLink } from '@angular/router';
 </main>`,
   imports: [RouterLink],
 })
-export class ProjectsComponent { }
+export class ProjectsComponent {
+  private projectsService = inject(ProjectService);
+  public projects = this.projectsService.GetProjects();
+}

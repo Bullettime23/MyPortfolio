@@ -16,12 +16,11 @@ export interface ISrcSets {
 export interface Project {
   title: string;
   description: string;
+  plot: string;
   heroInfo: {
     role: string;
     genre: string;
     focus: string;
-    descriptionTop: string;
-    descriptionBottom?: string;
     year: string;
     status: string;
     platform: string;
@@ -48,5 +47,9 @@ export interface Project {
 export class ProjectService {
   public GetProjectById(id: string): Project | null {
     return projects[id] ?? null;
+  }
+
+  public GetProjects(): Project[] {
+    return Object.values(projects);
   }
 }
