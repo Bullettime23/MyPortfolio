@@ -32,7 +32,7 @@ import { ProjectService } from '../../services/project.service';
               {{project.description}}
               <!-- A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity Game Jam**. -->
             </p>
-            <a routerLink="project/Circus_maniac" class="btn btn--med btn--theme dynamicBgClr"
+            <a [routerLink]="'project/' + project._id" class="btn btn--med btn--theme dynamicBgClr"
               >Project details</a
             >
           </div>

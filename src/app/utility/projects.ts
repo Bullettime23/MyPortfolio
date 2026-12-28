@@ -2,10 +2,11 @@ import { Project } from '../services/project.service';
 
 export const projects: Record<string, Project> = {
   'Circus_maniac': {
+    _id: 'Circus_maniac',
     title: 'Circus maniac',
     plot:
       "You woke up alone, locked inside the circus full of deadly traps! Can you open the exit gates and escape before the attempts run out?",
-      description:  "A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity GameJam.**",
+    description: "A PS1-style 1st person horror game, made with a team during the **Official 2026 Unity GameJam.**",
 
     heroInfo: {
       role: "Gameplay Programmer, Game Designer",
@@ -16,7 +17,6 @@ export const projects: Record<string, Project> = {
       platform: 'WebGL',
       timeframe: '1 Week',
       engine: 'Unity'
-
     },
     media: {
       previewUrls: {
@@ -59,21 +59,60 @@ export const projects: Record<string, Project> = {
       }
     ]
   },
-  //   'Simple_arcade': {
-  //     title: 'Simple arcade',
-  //     description:
-  //       'A simple arcade as a learn project made with Unity. In this game you need to find the keys and avoid traps to reach the final castle and open its gates.',
-  //     images: [
-  //       'assets/png/Simple_arcade/img1.png',
-  //       'assets/png/Simple_arcade/img2.png',
-  //       'assets/png/Simple_arcade/img3.png',
-  //     ],
-  //     videos: [],
-  //     overview:
-  //       'A simple arcade as a learn project made with Unity. In this 3D game you need to find the keys and avoid traps to reach the final castle and open its gates. In this project, I learned how to create an interface and a pause menu, use scripts with game objects, and use colliders as triggers. I add simple animation for things like moving platforms, accelerators, jump springs, and doors.',
-  //     toolsUsed: ['Unity 3D'],
-  //     githubLink: 'https://github.com/Bullettime23/Simple-Arcade/tree/main',
-  //   },
+
+  'Simple_arcade': {
+    _id: 'Simple_arcade',
+    title: 'Simple arcade',
+    plot: 'In this game you need to find the keys and avoid traps to reach the final castle and open its gates.',
+    description:
+      'A simple arcade as a learning project made with Unity.',
+      heroInfo: {
+           role: "Gameplay Programmer",
+      genre: "Firts-person action",
+      focus: "Interactive objects behaviour",
+      year: '2025',
+      status: 'Leraning project',
+      platform: 'PC',
+      timeframe: '2 Week',
+      engine: 'Unity'
+      },
+    media: {
+      previewUrls: {
+        small: 'assets/png/Simple_arcade/Preview_small.png',
+        medium: 'assets/png/Simple_arcade/Preview_medium.png',
+        large: 'assets/png/Simple_arcade/Preview_large.png'
+      },
+      screenshotUrls: {
+        small: [
+          'assets/png/Simple_arcade/Screenshot_02_small.png',
+          'assets/png/Simple_arcade/Screenshot_01_small.png',
+          'assets/png/Simple_arcade/Screenshot_03_small.png',
+
+        ],
+        medium: [
+          'assets/png/Simple_arcade/Screenshot_01_medium.png',
+          'assets/png/Simple_arcade/Screenshot_02_medium.png',
+          'assets/png/Simple_arcade/Screenshot_03_medium.png',
+
+        ],
+        large: [
+          'assets/png/Simple_arcade/Screenshot_01_large.png',
+          'assets/png/Simple_arcade/Screenshot_02_large.png',
+          'assets/png/Simple_arcade/Screenshot_03_large.png',
+
+        ],
+      },
+    },
+    overview:
+      'A simple arcade as a learn project made with Unity. In this 3D game you need to find the keys and avoid traps to reach the final castle and open its gates. In this project, I learned how to create an interface and a pause menu, use scripts with game objects, and use colliders as triggers. I add simple animation for things like moving platforms, accelerators, jump springs, and doors.',
+    tools: ['Unity 3D'],
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/Bullettime23/Simple-Arcade/tree/main'
+      }
+    ],
+  },
   //   'Ball_blast': {
   //     title: 'Ball blast clone',
   //     description: 'Small clone of the Ball blast game.',
