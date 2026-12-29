@@ -59,4 +59,14 @@
       gap: 2em;
     }
   }
+
+  .gallery-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: 70vw;
+    height: 50vw;
+    background: variables.$themeBackgroundColor;
+  }
 }

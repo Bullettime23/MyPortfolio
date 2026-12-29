@@ -66,8 +66,8 @@ export const projects: Record<string, Project> = {
     plot: 'In this game you need to find the keys and avoid traps to reach the final castle and open its gates.',
     description:
       'A simple arcade as a learning project made with Unity.',
-      heroInfo: {
-           role: "Gameplay Programmer",
+    heroInfo: {
+      role: "Gameplay Programmer",
       genre: "Firts-person action",
       focus: "Interactive objects behaviour",
       year: '2025',
@@ -75,7 +75,7 @@ export const projects: Record<string, Project> = {
       platform: 'PC',
       timeframe: '2 Week',
       engine: 'Unity'
-      },
+    },
     media: {
       previewUrls: {
         small: 'assets/png/Simple_arcade/Preview_small.png',
@@ -113,19 +113,72 @@ export const projects: Record<string, Project> = {
       }
     ],
   },
-  //   'Ball_blast': {
-  //     title: 'Ball blast clone',
-  //     description: 'Small clone of the Ball blast game.',
-  //     images:
-  //       'assets/png/Ball_blast/Ball_blast_01.png',
-  //     'assets/png/Ball_blast/Ball_blast_02.png',
-  //     'assets/png/Ball_blast/Ball_blast_03.png',
-  //     'assets/png/Ball_blast/Ball_blast_04.png',
-  //     ],
-  // videos: ['assets/video/Ball Blast Replica Demo.mp4'],
-  //   overview:
-  // 'I made this Ball blast clone with Unity for the course. It has levels system, gold and upgrades shop',
-  //   toolsUsed: ['Unity'],
-  //     githubLink: 'https://github.com/Bullettime23/Ball_blast_clone',
-  //   },
+  'Ball_blast': {
+    _id: 'Ball_blast',
+    title: 'Ball blast clone',
+    plot: 'Dodge and shoot falling stones from your platform! Collect gold to buy upgrades in the shop.',
+    description: 'Small clone of the Ball blast game.',
+
+    heroInfo: {
+      role: "Gameplay Programmer",
+      genre: "Firts-person action",
+      focus: "Implementation of the assets and gameplay logic",
+      year: '2024',
+      status: 'Leraning project',
+      platform: 'PC',
+      timeframe: '1 Week',
+      engine: 'Unity'
+    },
+
+    media: {
+      previewUrls: {
+        small: 'assets/png/Ball_blast/Preview_small.png',
+        medium: 'assets/png/Ball_blast/Preview_medium.png',
+        large: 'assets/png/Ball_blast/Preview_large.png'
+      },
+      screenshotUrls: {
+        small: [
+          'assets/png/Ball_blast/Screenshot_02_small.png',
+          'assets/png/Ball_blast/Screenshot_01_small.png',
+          'assets/png/Ball_blast/Screenshot_03_small.png',
+          'assets/png/Ball_blast/Screenshot_04_small.png',
+
+        ],
+        medium: [
+          'assets/png/Ball_blast/Screenshot_01_medium.png',
+          'assets/png/Ball_blast/Screenshot_02_medium.png',
+          'assets/png/Ball_blast/Screenshot_03_medium.png',
+          'assets/png/Ball_blast/Screenshot_04_medium.png',
+
+        ],
+        large: [
+          'assets/png/Ball_blast/Screenshot_01_large.png',
+          'assets/png/Ball_blast/Screenshot_02_large.png',
+          'assets/png/Ball_blast/Screenshot_03_large.png',
+          'assets/png/Ball_blast/Screenshot_04_large.png',
+
+        ],
+      },
+      videoUrls: {
+        small: [
+          'assets/video/Ball_blast_clone_demo_small.mp4',
+        ],
+        medium: [
+          'assets/video/Ball_blast_clone_demo_medium.mp4',
+        ],
+        large: [
+          'assets/video/Ball_blast_clone_demo_large.mp4',
+        ]
+      }
+    },
+    overview:
+      'A Ball blast clone made with Unity as a learning project. It has levels system, gold and upgrades shop.',
+    tools: ['Unity'],
+    links: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/Bullettime23/Ball_blast_clone'
+      }
+    ],
+  }
 };

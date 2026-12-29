@@ -278,6 +278,10 @@
   display: none;
 }
 
+.pointer {
+  cursor: pointer;
+}
+
 .hide-on-phone {
   @include mixins.respond(phone) {
     display: none;

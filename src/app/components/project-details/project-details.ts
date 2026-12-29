@@ -26,7 +26,7 @@ export class ProjectDetails {
     const screensotUrls: string[] = this.project()!.media.screenshotUrls[resolvedSize];
     const videoUrls: string[] = this.project()!.media.videoUrls ? this.project()!.media.videoUrls![resolvedSize] : [];
 
-    return screensotUrls.concat(videoUrls);
+    return videoUrls.concat(screensotUrls);
   })
 
   private screenWidth = signal<number>(100);
